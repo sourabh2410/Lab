@@ -1,0 +1,221 @@
+Q27. Write a css3 script for the student registration form with appropriate message display also highlight compulsory fields in a different color 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        form {
+            background-color: white;
+            width: 350px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid navy;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: navy;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        /* Highlight compulsory fields */
+        input:required, select:required {
+            background-color: #fff2cc;
+            border: 2px solid orange;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid blue;
+        }
+
+        input[type="submit"] {
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="reset"] {
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .message {
+            color: red;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .note {
+            color: darkred;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form onsubmit="alert('Registration Successful!');"
+          onreset="document.getElementById('msg').innerHTML='Form has been reset.';">
+
+        <h2>Student Registration</h2>
+
+        <p class="note">* Compulsory fields are highlighted in yellow.</p>
+
+        <label>Student Name *</label>
+        <input type="text" name="name" placeholder="Enter name" required>
+
+        <label>Email *</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>Date of Birth *</label>
+        <input type="date" name="dob" required>
+
+        <label>Contact Number *</label>
+        <input type="tel" name="contact"
+               placeholder="Enter contact number" required>
+
+        <label>Course *</label>
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>BSc Computer Science</option>
+            <option>BCA</option>
+            <option>BCom</option>
+            <option>BA</option>
+        </select>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Reset">
+
+        <p id="msg" class="message" aria-live="polite"></p>
+
+    </form>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+Q28. Graph Database Practical: Government Scholarship System (Neo4j)
+
+Model the following system as a graph model, and answer the queries using Cypher. 
+Government provides various scholarships for students. Students apply for scholarships. Students can get benefits of more than one scholarship if they satisfy the criteria. Student can recommend it for his friends or other family members 
+
+1.	Identify the labels and relationships, along with their properties, and draw a high-level Graph model. 
+
+Labels and properties
+Node Label	Properties
+Student	sid, name, category, income
+Scholarship	sch_id, name, category, income_limit
+Year	year
+    
+           Relationships
+•	(Student)-[:APPLIED_FOR]->(Scholarship)
+•	(Student)-[:BENEFITED_FROM {year}]->(Scholarship)
+•	(Student)-[:RECOMMENDED]->(Student)
+
+
+2.	Create nodes and relationships, along with their properties, and visualize your actual Graph model. 
+
+A.	Create 10 student nodes
+
+CREATE
+(s1:Student {sid:1, name:'Amit', category:'OBC', income:150000}),
+(s2:Student {sid:2, name:'Rahul', category:'SC', income:120000}),
+(s3:Student {sid:3, name:'Sneha', category:'OBC', income:180000}),
+(s4:Student {sid:4, name:'Priya', category:'OPEN', income:200000}),
+(s5:Student {sid:5, name:'Rohan', category:'OBC', income:100000}),
+(s6:Student {sid:6, name:'Neha', category:'SC', income:140000}),
+(s7:Student {sid:7, name:'Kiran', category:'ST', income:90000}),
+(s8:Student {sid:8, name:'Pooja', category:'OBC', income:160000}),
+(s9:Student {sid:9, name:'Sagar', category:'OPEN', income:220000}),
+(s10:Student {sid:10, name:'Dinesh', category:'SC', income:110000});
+
+B.	Create 5 scholarship nodes
+
+CREATE
+(sc1:Scholarship {sch_id:1, name:'Post Matric Scholarship', category:'OBC', income_limit:250000}),
+(sc2:Scholarship {sch_id:2, name:'Merit Scholarship', category:'OPEN', income_limit:300000}),
+(sc3:Scholarship {sch_id:3, name:'SC Scholarship', category:'SC', income_limit:200000}),
+(sc4:Scholarship {sch_id:4, name:'Tribal Scholarship', category:'ST', income_limit:180000}),
+(sc5:Scholarship {sch_id:5, name:'Minority Scholarship', category:'OBC', income_limit:200000});
+
+C.	Create application relationships
+
+MATCH (s:Student), (sc:Scholarship)
+WHERE
+(s.category = sc.category OR sc.name = 'Merit Scholarship')
+AND s.income <= sc.income_limit
+CREATE (s)-[:APPLIED_FOR]->(sc);
+
+D.	Create benefit relationships for the year 2020–2021
+
+MATCH (s:Student)-[:APPLIED_FOR]->(sc:Scholarship)
+WHERE s.sid IN [1,2,3,5,6,8,10]
+CREATE (s)-[:BENEFITED_FROM {year:'2020-2021'}]->(sc);
+
+E.	Create recommendation relationships
+
+MATCH (a:Student {name:'Amit'}),
+      (b:Student {name:'Rahul'})
+CREATE (a)-[:RECOMMENDED]->(b);
+
+MATCH (a:Student {name:'Sneha'}),
+      (b:Student {name:'Priya'})
+CREATE (a)-[:RECOMMENDED]->(b);
+
+F.	Visualize the graph
+
+MATCH (s:Student)-[r]->(n)
+RETURN s, r, n;
+
+
+3. Answer the following Queries in Cypher: 
+
+
+a.	List the names of scholarship for OBC category
+MATCH (sc:Scholarship {category:'OBC'})
+RETURN sc.name;
+
+
+b.	Count no. of students who are benefitted by scholarship in year 2020-2021
+MATCH (s:Student)-[r:BENEFITED_FROM {year:'2020-2021'}]->(sc:Scholarship)
+RETURN count(DISTINCT s) AS totalStudents;
+
+
+c.	Update the income limit for scholarship.
+MATCH (sc:Scholarship {name:'Post Matric Scholarship'})
+SET sc.income_limit = 300000
+RETURN sc;
+
+
+d.	List the most popular scholarship.
+MATCH (s:Student)-[:BENEFITED_FROM]->(sc:Scholarship)
+RETURN sc.name AS Scholarship,
+       count(DISTINCT s) AS TotalStudents
+ORDER BY TotalStudents DESC
+LIMIT 1;
+
