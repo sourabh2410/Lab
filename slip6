@@ -1,0 +1,128 @@
+Q11. Write an HTML 5 program for student registration form for college admission. Use input type like search, email, date etc 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form>
+        Student Name:
+        <input type="text" name="sname" required><br><br>
+
+        Search Course:
+        <input type="search" name="course"><br><br>
+
+        Email:
+        <input type="email" name="email" required><br><br>
+
+        Date of Birth:
+        <input type="date" name="dob"><br><br>
+
+        Mobile Number:
+        <input type="tel" name="mobile"><br><br>
+
+        Age:
+        <input type="number" name="age" min="16" max="60"><br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        Select Course:
+        <select name="course">
+            <option>BSc Computer Science</option>
+            <option>BCA</option>
+            <option>BCom</option>
+            <option>BA</option>
+        </select><br><br>
+
+        Address:
+        <textarea name="address" rows="3" cols="25"></textarea><br><br>
+
+        Upload Photo:
+        <input type="file" name="photo" accept="image/*"><br><br>
+
+        Password:
+        <input type="password" name="password" required><br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+    </form>
+</body>
+</html>
+
+
+
+
+
+ 
+
+Q12. Insurance MongoDB
+
+1. Model the following information as a document database. 
+A customer can take different policies and get the benefit. There are different types of policies provided by various companies 
+2. Assume appropriate attributes and collections as per the query requirements.  
+3. Insert at least 5 documents in each collection. 
+
+A.	Customer Collection
+
+db.customer.insertMany([
+  {cid: 1, cname: "Amit Patil", age: 25, city: "Nashik"},
+  {cid: 2, cname: "Rahul Shinde", age: 30, city: "Pune"},
+  {cid: 3, cname: "Priya Jadhav", age: 28, city: "Mumbai"},
+  {cid: 4, cname: "Sneha More", age: 35, city: "Nashik"},
+  {cid: 5, cname: "Rohan Pawar", age: 40, city: "Pune"}
+])
+
+B.	Policy Collection
+
+db.policy.insertMany([
+  {pid: 101, cid: 1, policyName: "Komal Jeevan", company: "LIC", policyType: "Monthly", premium: 1000},
+  {pid: 102, cid: 2, policyName: "Jeevan Anand", company: "LIC", policyType: "Half Yearly", premium: 2000},
+  {pid: 103, cid: 3, policyName: "Komal Jeevan", company: "LIC", policyType: "Monthly", premium: 1500},
+  {pid: 104, cid: 4, policyName: "Health Plus", company: "HDFC Life", policyType: "Yearly", premium: 3000},
+  {pid: 105, cid: 5, policyName: "Jeevan Suraksha", company: "SBI Life", policyType: "Half Yearly", premium: 2500}
+])
+
+
+4. Answer the following Queries. 
+
+a.	List the details of customers who have taken “Komal Jeevan” Policy 
+db.policy.aggregate([
+  {$match: {policyName: "Komal Jeevan"}},
+  {$lookup: {
+    from: "customer",
+    localField: "cid",
+    foreignField: "cid",
+    as: "customerDetails"
+  }},
+  {$unwind: "$customerDetails"},
+  {$project: {
+    _id: 0,
+    customerDetails: 1
+  }}
+])
+
+b.	Display average premium amount
+db.policy.aggregate([
+  {$group: {
+    _id: null,
+    averagePremium: {$avg: "$premium"}
+  }}
+])
+
+
+c.	Increase the premium amount by 5% for policy type=”Monthly”
+db.policy.updateMany(
+  {policyType: "Monthly"},
+  {$mul: {premium: 1.05}}
+)
+
+d.	Count no. of customers who have taken policy type “half yearly”. 
+db.policy.countDocuments({
+  policyType: "Half Yearly"
+})
