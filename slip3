@@ -1,0 +1,103 @@
+Q.5 Write a bootstrap application to display thumbnails of the images.
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Thumbnails</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h2 class="text-center">Image Thumbnails</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <img src="image1.jpg" class="img-thumbnail" alt="Image 1">
+        </div>
+
+        <div class="col-md-4">
+            <img src="image2.jpg" class="img-thumbnail" alt="Image 2">
+        </div>
+
+        <div class="col-md-4">
+            <img src="image3.jpg" class="img-thumbnail" alt="Image 3">
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Q6. Employee MongoDB
+
+1. Model the following system as a document database. Consider employee and department’s information. 
+2. Assume appropriate attributes and collections as per the query requirements. 
+3. Insert at least 5 documents in each collection. 
+
+Department Collection
+
+db.department.insertMany([
+    {did: 1, dname: "HR", location: "Pune"},
+    {did: 2, dname: "IT", location: "Mumbai"},
+    {did: 3, dname: "Sales", location: "Nashik"},
+    {did: 4, dname: "Finance", location: "Pune"},
+    {did: 5, dname: "Marketing", location: "Mumbai"}
+])
+
+Employee Collection
+
+db.employee.insertMany([
+    {eid: 101, ename: "Amit", salary: 25000, did: 1},
+    {eid: 102, ename: "Rahul", salary: 30000, did: 2},
+    {eid: 103, ename: "Priya", salary: 28000, did: 3},
+    {eid: 104, ename: "Sneha", salary: 35000, did: 4},
+    {eid: 105, ename: "Rohan", salary: 32000, did: 5}
+])
+
+
+4. Answer the following Queries. 
+
+a.	Display name of employee who has highest salary 
+db.employee.find().sort({salary: -1}).limit(1)
+
+b.	Display the biggest department with max. no. of employees 
+db.employee.aggregate([
+  {$group: {_id: "$dname", total: {$sum: 1}}},
+  {$sort: {total: -1}},
+  {$limit: 1}
+])
+
+c.	Write a cursor which shows department wise employee information.
+var c = db.employee.find().sort({dname: 1});
+
+while (c.hasNext()) {
+  printjson(c.next());
+}
+
+d.	List all the employees who work in Sales dept and salary > 50000 
+db.employee.find({
+  dname: "Sales",
+  salary: {$gt: 50000}
+})
