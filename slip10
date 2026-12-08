@@ -1,0 +1,134 @@
+Q19. Design an appropriate HTML form for customer registration visiting a departmental store. Form should consist of fields such as name, contact no, gender, preferred days of purchasing, favorite item (to be selected from a list of items), suggestions etc. You should provide a button to submit as well as reset the form contents. 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Registration</title>
+</head>
+<body>
+
+    <h2>Departmental Store - Customer Registration</h2>
+
+    <form>
+        <label>Customer Name:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Contact Number:</label>
+        <input type="tel" name="contact" required>
+        <br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+
+        <label>Preferred Purchasing Days:</label>
+        <input type="checkbox" name="day" value="Monday"> Monday
+        <input type="checkbox" name="day" value="Wednesday"> Wednesday
+        <input type="checkbox" name="day" value="Friday"> Friday
+        <input type="checkbox" name="day" value="Sunday"> Sunday
+        <br><br>
+
+        <label>Favorite Item:</label>
+        <select name="item">
+            <option value="">Select Item</option>
+            <option>Groceries</option>
+            <option>Clothes</option>
+            <option>Electronics</option>
+            <option>Cosmetics</option>
+            <option>Household Items</option>
+        </select>
+        <br><br>
+
+        <label>Suggestions:</label>
+        <br>
+        <textarea name="suggestions" rows="4" cols="30"></textarea>
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+Q20. Online Shopping MongoDB
+
+
+1. Model the following Online shopping information as a document database. Consider online shopping where the customer can get different products from different brands. Customers can rate the brands and products 
+2. Assume appropriate attributes and collections as per the query requirements 
+3. Insert at least 5 documents in each collection. 
+
+A.	Products Collection
+db.products.insertMany([
+  { pid: 1, pname: "Laptop", brand: "Dell", warranty: "1 year", price: 60000 },
+  { pid: 2, pname: "Mobile", brand: "Samsung", warranty: "2 years", price: 30000 },
+  { pid: 3, pname: "TV", brand: "Sony", warranty: "1 year", price: 55000 },
+  { pid: 4, pname: "Headphones", brand: "Boat", warranty: "6 months", price: 2000 },
+  { pid: 5, pname: "Tablet", brand: "Apple", warranty: "1 year", price: 70000 }
+])
+
+B.	Brands Collection
+db.brands.insertMany([
+  { brand: "Dell", rating: 4.2 },
+  { brand: "Samsung", rating: 4.5 },
+  { brand: "Sony", rating: 4.8 },
+  { brand: "Boat", rating: 4.0 },
+  { brand: "Apple", rating: 4.9 }
+])
+
+C.	Customers Collection
+db.customers.insertMany([
+  { cid: 1, name: "Amit", city: "Pune", product: "Laptop", purchase_date: "15/08/2023", billamt: 60000 },
+  { cid: 2, name: "Rahul", city: "Mumbai", product: "Mobile", purchase_date: "10/08/2023", billamt: 30000 },
+  { cid: 3, name: "Sneha", city: "Pune", product: "TV", purchase_date: "15/08/2023", billamt: 55000 },
+  { cid: 4, name: "Priya", city: "Nashik", product: "Headphones", purchase_date: "20/08/2023", billamt: 2000 },
+  { cid: 5, name: "Rohan", city: "Pune", product: "Tablet", purchase_date: "12/08/2023", billamt: 70000 }
+])
+
+D.	Product Ratings Collection
+db.product_ratings.insertMany([
+  { product: "Laptop", customer: "Amit", rating: 4.5 },
+  { product: "Mobile", customer: "Rahul", rating: 4.2 },
+  { product: "TV", customer: "Sneha", rating: 4.8 },
+  { product: "Headphones", customer: "Priya", rating: 4.0 },
+  { product: "Tablet", customer: "Rohan", rating: 4.9 }
+])
+
+
+4. Answer the following Queries. 
+
+
+a.	List the names of product whose warranty period is one year
+db.products.find(
+  { warranty: "1 year" },
+  { _id: 0, pname: 1 }
+)
+
+
+b.	List the customers has made a purchase on “15/08/2023”.
+db.customers.find(
+  { purchase_date: "15/08/2023" }
+)
+
+
+c.	Display the names of products with brands which have the highest rating.
+db.brands.find().sort({ rating: -1 }).limit(1)
+
+
+d.	Display customers who stay in …… city and billamt >50000 
+db.customers.find({
+  city: "Pune",
+  billamt: { $gt: 50000 }
+})
