@@ -1,0 +1,179 @@
+Q33. Create an html page named as “calendar.html” 
+Use necessary input types and get following output 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calendar</title>
+</head>
+<body>
+
+    <h1 align="center">Input Types Examples</h1>
+
+    <form>
+        Date:
+        <input type="date" name="date">
+        <br><br>
+
+        Datetime:
+        <input type="datetime" name="datetime">
+        <br><br>
+
+        Datetime-local:
+        <input type="datetime-local" name="datetime-local">
+        <br><br>
+
+        Month:
+        <input type="month" name="month">
+        <br><br>
+
+        Time:
+        <input type="time" name="time">
+        <br><br>
+
+        Week:
+        <input type="week" name="week">
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+</body>
+</html>
+
+
+
+
+
+
+
+Q34. Graph Database Practical: Books and Publisher (Neo4j)
+
+Model the following Books and Publisher information as a graph model, and answer the following queries using Cypher. 
+Author wrote various types of books which are published by publishers. A reader reads a book according to his linking and can recommend/provide review for it. 
+
+
+1.	Identify the labels and relationships, along with their properties, and draw a high-level Graph model.
+
+Identify labels, relationships and properties
+
+Labels and properties
+Label	Properties
+Author	aid, name
+Book	bid, name, type
+Publisher	pid, name
+Reader	rid, name
+
+Relationships
+•	(Author)-[:WROTE]->(Book)
+•	(Book)-[:PUBLISHED_BY]->(Publisher)
+•	(Reader)-[:READ {rating}]->(Book)
+•	(Reader)-[:RECOMMENDED]->(Book)
+
+
+2.	Create nodes and relationships, along with their properties, and visualize your actual Graph model
+
+A.	Create 5 authors
+CREATE
+(a1:Author {aid:1, name:'Stan Lee'}),
+(a2:Author {aid:2, name:'Tinkle Rao'}),
+(a3:Author {aid:3, name:'Chetan Bhagat'}),
+(a4:Author {aid:4, name:'R.K. Narayan'}),
+(a5:Author {aid:5, name:'J.K. Rowling'});
+
+B.	Create 5 book
+CREATE
+(b1:Book {bid:1, name:'Spider-Man', type:'Comics'}),
+(b2:Book {bid:2, name:'Suppandi', type:'Comics'}),
+(b3:Book {bid:3, name:'Five Point Someone', type:'Novel'}),
+(b4:Book {bid:4, name:'Malgudi Days', type:'Stories'}),
+(b5:Book {bid:5, name:'Harry Potter', type:'Fantasy'});
+
+C.	Create 5 publishers
+CREATE
+(p1:Publisher {pid:1, name:'Sage'}),
+(p2:Publisher {pid:2, name:'National Books'}),
+(p3:Publisher {pid:3, name:'New Age Publishers'}),
+(p4:Publisher {pid:4, name:'Oxford Press'}),
+(p5:Publisher {pid:5, name:'Penguin'});
+
+D.	Create 5 readers
+CREATE
+(r1:Reader {rid:1, name:'Amit'}),
+(r2:Reader {rid:2, name:'Sneha'}),
+(r3:Reader {rid:3, name:'Rahul'}),
+(r4:Reader {rid:4, name:'Priya'}),
+(r5:Reader {rid:5, name:'Kiran'});
+
+E.	Create author–book relationships
+MATCH (a:Author), (b:Book)
+WHERE
+(a.name='Stan Lee' AND b.name='Spider-Man')
+OR (a.name='Tinkle Rao' AND b.name='Suppandi')
+OR (a.name='Chetan Bhagat' AND b.name='Five Point Someone')
+OR (a.name='R.K. Narayan' AND b.name='Malgudi Days')
+OR (a.name='J.K. Rowling' AND b.name='Harry Potter')
+CREATE (a)-[:WROTE]->(b);
+
+F.	Create book–publisher relationships
+MATCH (b:Book), (p:Publisher)
+WHERE
+(b.name='Spider-Man' AND p.name='Sage')
+OR (b.name='Suppandi' AND p.name='National Books')
+OR (b.name='Five Point Someone' AND p.name='Sage')
+OR (b.name='Malgudi Days' AND p.name='New Age Publishers')
+OR (b.name='Harry Potter' AND p.name='Penguin')
+CREATE (b)-[:PUBLISHED_BY]->(p);
+
+G.	Create reader–book relationships
+MATCH (r:Reader), (b:Book)
+WHERE
+(r.name='Amit' AND b.name='Spider-Man')
+OR (r.name='Sneha' AND b.name='Spider-Man')
+OR (r.name='Rahul' AND b.name='Five Point Someone')
+OR (r.name='Priya' AND b.name='Malgudi Days')
+OR (r.name='Kiran' AND b.name='Harry Potter')
+CREATE (r)-[:READ {rating:
+CASE
+WHEN r.name='Amit' THEN 4
+WHEN r.name='Sneha' THEN 5
+WHEN r.name='Rahul' THEN 3
+WHEN r.name='Priya' THEN 2
+ELSE 4
+END
+}]->(b);
+
+H.	Create recommendation relationships
+MATCH (r:Reader), (b:Book)
+WHERE
+(r.name='Amit' AND b.name='Spider-Man')
+OR (r.name='Sneha' AND b.name='Suppandi')
+OR (r.name='Rahul' AND b.name='Harry Potter')
+CREATE (r)-[:RECOMMENDED]->(b);
+
+I.	Visualize the graph
+MATCH (n)-[r]->(m)
+RETURN n, r, m;
+
+
+3. Answer the Queries 
+
+
+a.	List the names of authors who wrote “Comics”.
+MATCH (a:Author)-[:WROTE]->(b:Book {type:'Comics'})
+RETURN a.name AS AuthorName;
+
+b.	Count readers of books published by “Sage”
+MATCH (r:Reader)-[:READ]->(b:Book)-[:PUBLISHED_BY]->(p:Publisher {name:'Sage'})
+RETURN count(DISTINCT r) AS TotalReaders;
+
+c.	List all publishers whose name starts with “N”
+MATCH (p:Publisher)
+WHERE p.name STARTS WITH 'N'
+RETURN p.name AS PublisherName;
+
+d.	List names of people who gave a rating of 3 or more for a book
+MATCH (r:Reader)-[rel:READ]->(b:Book)
+WHERE rel.rating >= 3
+RETURN DISTINCT r.name AS ReaderName;
