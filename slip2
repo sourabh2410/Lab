@@ -1,0 +1,148 @@
+Q3. Write the HTML5 code for generating the form as shown below. Apply the 
+internal CSS to the following form to change the font size of the heading to 
+6pt and change the color to red and also change the background color to 
+yellow. 
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Management</title>
+ <style>
+        body {
+            background-color: yellow;
+        }
+         h3 {
+            font-size: 6pt;
+            color: red;
+            text-align: center;
+        }
+        .container {
+            background-color: #55eeee;
+            width: 495px;
+            margin: auto;
+            padding: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 155px;
+            margin-bottom: 20px;
+        }
+         input, select, textarea {
+            width: 240px;
+            padding: 5px;
+        }
+        .priority input {
+            width: auto;
+        }
+        .btn {
+            width: 90px;
+            background-color: limegreen;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-left: 90px;
+        }
+        .clear {
+            background-color: royalblue;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+      <h3>Project Management</h3>
+
+    <div class="container">
+        <form>
+            <label>Project Name</label>
+            <input type="text" placeholder="Project name"><br>
+           <label>Assigned to</label>
+            <select>
+                <option>Er Mary Petisson</option>
+                <option>John</option>
+                <option>Smith</option>
+            </select><br>
+            <label>Start Date</label>
+            <input type="date"><br>
+            <label>End Date</label>
+            <input type="date"><br>
+            <label>Priority</label>
+            <span class="priority">
+                <input type="radio" name="priority" value="High"> High
+                <input type="radio" name="priority" value="Average"> Average
+                <input type="radio" name="priority" value="Low"> Low
+            </span><br><br>
+           <label>Description</label>
+            <textarea rows="2"></textarea><br><br>
+           <input class="btn" type="submit" value="Submit">
+            <input class="btn clear" type="reset" value="Clear">
+        </form>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+Q4. Property MongoDB
+1. Model the following Property system as a document database. Consider a set of Property, Owner. One owner can buy many properties. 
+2. Assume appropriate attributes and collections as per the query requirements. 
+3. Insert at least 05 documents in each collection. 
+
+Owner Collection
+db.owner.insertMany([
+  {oid: 1, oname: "Mr.Patil", mobile: "9876543210"},
+  {oid: 2, oname: "Mr.Shinde", mobile: "9876543211"},
+  {oid: 3, oname: "Mr.Jadhav", mobile: "9876543212"},
+  {oid: 4, oname: "Mr.Kadam", mobile: "9876543213"},
+  {oid: 5, oname: "Mr.Deshmukh", mobile: "9876543214"}
+])
+
+Property Collection
+db.property.insertMany([
+  {pid: 1, area: "Nashik", rate: 80000, owner: "Mr.Patil"},
+  {pid: 2, area: "Pune", rate: 150000, owner: "Mr.Patil"},
+  {pid: 3, area: "Mumbai", rate: 250000, owner: "Mr.Shinde"},
+  {pid: 4, area: "Nashik", rate: 90000, owner: "Mr.Jadhav"},
+  {pid: 5, area: "Pune", rate: 70000, owner: "Mr.Kadam"}
+])
+
+4. Answer the following Queries 
+
+a.	Display area wise property details. 
+db.property.find().sort({area: 1})
+
+b.	Display property owned by 'Mr.Patil' having minimum rate 
+db.property.find({owner: "Mr.Patil"})
+.sort({rate: 1})
+.limit(1)
+      
+c.	Give the details of the owner whose property is at “Nashik”. 
+db.property.aggregate([
+  {$match: {area: "Nashik"}},
+  {$lookup: {
+    from: "owner",
+    localField: "owner",
+    foreignField: "oname",
+    as: "ownerDetails"
+  }},
+  {$unwind: "$ownerDetails"},
+  {$project: {
+    _id: 0,
+    propertyArea: "$area",
+    propertyRate: "$rate",
+    ownerDetails: 1
+  }}
+])
+
+d.	Display area of property whose rate is less than 100000.
+db.property.find(
+  {rate: {$lt: 100000}},
+  {area: 1, _id: 0}
+)
