@@ -1,0 +1,183 @@
+Q17. Write an HTML 5 program for student registration form for college admission. Use input type like search, email, date etc 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h2>College Admission Registration Form</h2>
+
+    <form>
+        <label>Student Name:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Search Course:</label>
+        <input type="search" name="course" placeholder="Enter course name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob">
+        <br><br>
+
+        <label>Mobile Number:</label>
+        <input type="tel" name="mobile">
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="16" max="50">
+        <br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        <label>Address:</label>
+        <textarea name="address"></textarea>
+        <br><br>
+
+        <label>Upload Photo:</label>
+        <input type="file" name="photo" accept="image/*">
+        <br><br>
+
+        <label>Admission Date:</label>
+        <input type="date" name="admission_date">
+        <br><br>
+
+        <input type="checkbox" required>
+        I agree to the terms and conditions.
+        <br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+    </form>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+Q18. CustomerLoan MongoDB
+
+
+1. Model the following Customer Loan information as a document database. Consider the Customer Loan information system where the customer can take many types of loans. 
+2. Assume appropriate attributes and collections as per the query requirements [3] 
+3. Insert at least 10 documents in each collection. 
+
+db.customer_loan.insertMany([
+  {
+    cust_id: 1,
+    name: "Mr. Patil",
+    address: "Pune",
+    city: "Pimpri",
+    loan_type: "Home Loan",
+    loan_amt: 500000
+  },
+  {
+    cust_id: 2,
+    name: "Deepak Sharma",
+    address: "Mumbai",
+    city: "Pimpri",
+    loan_type: "Car Loan",
+    loan_amt: 250000
+  },
+  {
+    cust_id: 3,
+    name: "Dinesh Jadhav",
+    address: "Nashik",
+    city: "Pimpri",
+    loan_type: "Personal Loan",
+    loan_amt: 150000
+  },
+  {
+    cust_id: 4,
+    name: "Amit Patil",
+    address: "Pune",
+    city: "Pune",
+    loan_type: "Education Loan",
+    loan_amt: 100000
+  },
+  {
+    cust_id: 5,
+    name: "Rohit More",
+    address: "Mumbai",
+    city: "Mumbai",
+    loan_type: "Home Loan",
+    loan_amt: 800000
+  },
+  {
+    cust_id: 6,
+    name: "Dhananjay Pawar",
+    address: "Pimpri",
+    city: "Pimpri",
+    loan_type: "Business Loan",
+    loan_amt: 600000
+  },
+  {
+    cust_id: 7,
+    name: "Sneha Kulkarni",
+    address: "Satara",
+    city: "Pune",
+    loan_type: "Car Loan",
+    loan_amt: 200000
+  },
+  {
+    cust_id: 8,
+    name: "Kiran Shinde",
+    address: "Kolhapur",
+    city: "Pimpri",
+    loan_type: "Personal Loan",
+    loan_amt: 75000
+  },
+  {
+    cust_id: 9,
+    name: "Dilip Deshmukh",
+    address: "Sangli",
+    city: "Pune",
+    loan_type: "Home Loan",
+    loan_amt: 900000
+  },
+  {
+    cust_id: 10,
+    name: "Neha Joshi",
+    address: "Nashik",
+    city: "Mumbai",
+    loan_type: "Education Loan",
+    loan_amt: 120000
+  }
+])
+
+
+4. Answer the following Queries. 
+
+a.	List all customers whose name starts with 'D' character 
+db.customer_loan.find({
+  name: /^D/
+})
+
+
+b.	List the names of customers in descending order who have taken a loan from Pimpri city.
+db.customer_loan.find(
+  { city: "Pimpri" },
+  { _id: 0, name: 1 }
+).sort({ name: -1 })
+
+
+c.	Display customer details having maximum loan amount. [4] d.Update the address of customer whose name is “Mr. Patil” and loan_amt is greater than 100000.
+db.customer_loan.find().sort({
+  loan_amt: -1
+}).limit(1)
