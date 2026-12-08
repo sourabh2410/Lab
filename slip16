@@ -1,0 +1,212 @@
+Q31. Create a web page to create 3D text. Apply all text effects like text shadow, text overflow, wordwrap etc
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Text Effects</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* 3D Text Effect */
+        h1 {
+            color: orange;
+            font-size: 50px;
+            text-shadow: 2px 2px 0 black,
+                         4px 4px 0 gray,
+                         6px 6px 5px black;
+        }
+
+        /* Text Shadow */
+        .shadow {
+            color: blue;
+            text-shadow: 3px 3px 5px red;
+        }
+
+        /* Text Overflow */
+        .overflow {
+            width: 250px;
+            margin: 20px auto;
+            border: 2px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Word Wrap */
+        .wrap {
+            width: 250px;
+            margin: 20px auto;
+            border: 2px solid green;
+            overflow-wrap: anywhere;
+        }
+
+        /* Word Break */
+        .break {
+            width: 250px;
+            margin: 20px auto;
+            border: 2px solid blue;
+            word-break: break-all;
+        }
+
+        /* Letter Spacing */
+        .spacing {
+            letter-spacing: 5px;
+            color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>WELCOME</h1>
+    <h2 class="shadow">Text Shadow Effect</h2>
+
+    <h3>Text Overflow</h3>
+    <p class="overflow">
+        This is an example of CSS text overflow property.
+    </p>
+
+    <h3>Word Wrap</h3>
+    <p class="wrap">
+        ThisIsAVeryLongWordThatCanWrapInsideTheBoxUsingCSS
+    </p>
+
+    <h3>Word Break</h3>
+    <p class="break">
+        ThisIsAnExampleOfWordBreakProperty
+    </p>
+
+    <h3 class="spacing">LETTER SPACING</h3>
+
+</body>
+</html>
+
+
+
+
+
+
+
+Q32. Graph Database Practical: Food Service Industry (Neo4j)
+
+1.	Model the following food service industry information as a graph model, and answer the following queries using Cypher.
+
+2.	Consider food service industries like ZOMATO, Swiggy around us. Popular restaurants are connected to these industries to increase sales. A person orders food through this industry and gets offers.
+
+
+3.	Identify the labels and relationships, along with their properties, and draw a high-level Graph model.
+
+Identify labels, relationships and properties
+
+Labels and properties
+Label	Properties
+Customer	cid, name, area
+Company	name (Zomato, Swiggy)
+Hotel	hid, name, area, rating
+Order	oid, date, amount, offer
+
+Relationships
+•	(Customer)-[:PLACED]->(Order)
+•	(Order)-[:ORDERED_FROM]->(Hotel)
+•	(Order)-[:THROUGH]->(Company)
+•	(Customer)-[:RATED {stars}]->(Company)
+•	(Customer)-[:RECOMMENDED]->(Hotel)
+
+
+4.	Create nodes and relationships, along with their properties, and visualize your actual Graph model.
+
+A.	Create 10 customers
+CREATE
+(c1:Customer {cid:1, name:'Sachin', area:'Pimpri'}),
+(c2:Customer {cid:2, name:'Sneha', area:'Pune'}),
+(c3:Customer {cid:3, name:'Rahul', area:'Pimpri'}),
+(c4:Customer {cid:4, name:'Sagar', area:'Nigdi'}),
+(c5:Customer {cid:5, name:'Priya', area:'Pune'}),
+(c6:Customer {cid:6, name:'Sonal', area:'Pimpri'}),
+(c7:Customer {cid:7, name:'Amit', area:'Nigdi'}),
+(c8:Customer {cid:8, name:'Suresh', area:'Pune'}),
+(c9:Customer {cid:9, name:'Neha', area:'Pimpri'}),
+(c10:Customer {cid:10, name:'Kiran', area:'Nigdi'});
+
+B.	Create 2 food delivery companies
+CREATE
+(z:Company {name:'Zomato'}),
+(s:Company {name:'Swiggy'});
+
+C.	Create 5 hotels
+CREATE
+(h1:Hotel {hid:1, name:'Hotel Sai', area:'Pimpri', rating:4.5}),
+(h2:Hotel {hid:2, name:'Food Plaza', area:'Pimpri', rating:4.2}),
+(h3:Hotel {hid:3, name:'Spice Garden', area:'Pune', rating:3.8}),
+(h4:Hotel {hid:4, name:'Tasty Bites', area:'Nigdi', rating:4.7}),
+(h5:Hotel {hid:5, name:'Royal Kitchen', area:'Pune', rating:4.0});
+
+D.	Create 10 orders
+CREATE
+(o1:Order {oid:101, date:'1/1/2023', amount:500, offer:'10%'}),
+(o2:Order {oid:102, date:'1/1/2023', amount:350, offer:'20%'}),
+(o3:Order {oid:103, date:'2/1/2023', amount:700, offer:'No offer'}),
+(o4:Order {oid:104, date:'1/1/2023', amount:250, offer:'5%'}),
+(o5:Order {oid:105, date:'3/1/2023', amount:800, offer:'15%'}),
+(o6:Order {oid:106, date:'1/1/2023', amount:400, offer:'10%'}),
+(o7:Order {oid:107, date:'4/1/2023', amount:600, offer:'No offer'}),
+(o8:Order {oid:108, date:'1/1/2023', amount:450, offer:'20%'}),
+(o9:Order {oid:109, date:'5/1/2023', amount:300, offer:'5%'}),
+(o10:Order {oid:110, date:'1/1/2023', amount:550, offer:'10%'});
+
+E.	Create order relationships
+MATCH (c:Customer), (o:Order), (h:Hotel), (co:Company)
+WHERE c.cid = o.oid - 100
+  AND h.hid = ((o.oid - 101) % 5) + 1
+  AND co.name = CASE
+    WHEN o.oid % 2 = 1 THEN 'Zomato'
+    ELSE 'Swiggy'
+  END
+CREATE (c)-[:PLACED]->(o),
+       (o)-[:ORDERED_FROM]->(h),
+       (o)-[:THROUGH]->(co);
+
+F.	Create ratings and recommendations
+MATCH (c:Customer), (co:Company)
+WHERE c.cid <= 5
+CREATE (c)-[:RATED {stars: 4 + (c.cid % 2)}]->(co);
+
+MATCH (c:Customer), (h:Hotel)
+WHERE c.cid <= 8
+  AND h.hid = ((c.cid - 1) % 5) + 1
+CREATE (c)-[:RECOMMENDED]->(h);
+
+G.	Visualize the graph
+MATCH (n)-[r]->(m)
+RETURN n, r, m;
+
+5. Answer the Queries. 
+
+a.	Count customers who placed orders on 1/1/2023
+MATCH (c:Customer)-[:PLACED]->(o:Order)
+WHERE o.date = '1/1/2023'
+RETURN count(DISTINCT c) AS TotalCustomers;
+
+b.	List customers whose names start with S and who ordered using Swiggy
+MATCH (c:Customer)-[:PLACED]->(o:Order)-[:THROUGH]->(co:Company {name:'Swiggy'})
+WHERE c.name STARTS WITH 'S'
+RETURN DISTINCT c.name AS CustomerName;
+
+c.	List hotels with a rating greater than or equal to 4
+MATCH (h:Hotel)
+WHERE h.rating >= 4
+RETURN h.name AS HotelName, h.rating AS Rating;
+
+d.	List the most recommended hotels in the Pimpri area.
+MATCH (c:Customer)-[:RECOMMENDED]->(h:Hotel {area:'Pimpri'})
+RETURN h.name AS HotelName,
+       count(c) AS Recommendations
+ORDER BY Recommendations DESC
+LIMIT 1;
