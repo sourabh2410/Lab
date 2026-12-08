@@ -1,0 +1,152 @@
+Q25. Design HTML 5 Page Using CSS which display the following Box ( use Box Model Property in CSS) 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Box Model</title>
+
+    <style>
+        .outer {
+            width: 330px;
+            height: 220px;
+            background-color: coral;
+            border: 3px solid black;
+            padding: 20px;
+            margin: 50px auto;
+            box-shadow: 2px 2px 3px gray;
+        }
+
+        .inner {
+            width: 180px;
+            height: 140px;
+            background-color: yellow;
+            border: 3px solid black;
+            padding: 10px;
+            margin: 15px auto;
+        }
+
+        .box {
+            width: 110px;
+            background-color: yellow;
+            border: 3px solid black;
+            padding: 5px;
+            margin: 10px auto;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>CSS Box Model Example</h2>
+
+    <div class="outer">
+        <div class="inner">
+            <div class="box">
+                M.Sc (Computer Sci)
+            </div>
+
+            <div class="box">
+                Academic Year<br>
+                2023-24
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+Q26. Student Competition MongoDB
+
+1. Model the following Student Competition information as a document database. Consider Student competition information where the student can participate in many competitions. 
+2. Assume appropriate attributes and collections as per the query requirements [3] 
+3. Insert at least 10 documents in each collection. 
+
+A.	Students Collection
+db.students.insertMany([
+  { sid: 1, name: "Amit", class: "FY" },
+  { sid: 2, name: "Sneha", class: "SY" },
+  { sid: 3, name: "Rahul", class: "FY" },
+  { sid: 4, name: "Priya", class: "TY" },
+  { sid: 5, name: "Rohan", class: "FY" },
+  { sid: 6, name: "Neha", class: "SY" },
+  { sid: 7, name: "Akash", class: "TY" },
+  { sid: 8, name: "Pooja", class: "FY" },
+  { sid: 9, name: "Kiran", class: "SY" },
+  { sid: 10, name: "Sagar", class: "TY" }
+])
+
+B.	Competitions Collection
+db.participation.insertMany([
+  { sid: 1, student: "Amit", class: "FY", competition: "Programming", rank: 1 },
+  { sid: 2, student: "Sneha", class: "SY", competition: "Programming", rank: 2 },
+  { sid: 3, student: "Rahul", class: "FY", competition: "Programming", rank: 3 },
+  { sid: 4, student: "Priya", class: "TY", competition: "E-Rangoli", rank: 1 },
+  { sid: 5, student: "Rohan", class: "FY", competition: "E-Rangoli", rank: 2 },
+  { sid: 1, student: "Amit", class: "FY", competition: "E-Rangoli", rank: 3 },
+  { sid: 6, student: "Neha", class: "SY", competition: "Quiz", rank: 1 },
+  { sid: 7, student: "Akash", class: "TY", competition: "Dance", rank: 1 },
+  { sid: 8, student: "Pooja", class: "FY", competition: "Singing", rank: 1 },
+  { sid: 9, student: "Kiran", class: "SY", competition: "Debate", rank: 1 }
+])
+
+
+4. Answer the following Queries. 
+
+a.	Display average no. of students participating in each competition
+db.participation.aggregate([
+  {
+    $group: {
+      _id: "$competition",
+      totalStudents: { $sum: 1 }
+    }
+  },
+  {
+    $group: {
+      _id: null,
+      averageStudents: { $avg: "$totalStudents" }
+    }
+  }
+])
+
+b.	Find the number of students in the Programming competition
+db.participation.countDocuments({
+  competition: "Programming"
+})
+
+
+c.	Display the names of the first three winners of each competition.
+db.participation.aggregate([
+  { $sort: { competition: 1, rank: 1 } },
+  {
+    $group: {
+      _id: "$competition",
+      winners: {
+        $push: {
+          name: "$student",
+          rank: "$rank"
+        }
+      }
+    }
+  },
+  {
+    $project: {
+      winners: { $slice: ["$winners", 3] }
+    }
+  }
+])
+
+d.	Display students from class FY who participated in the E-Rangoli competition
+db.participation.find({
+  class: "FY",
+  competition: "E-Rangoli"
+})
+
