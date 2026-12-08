@@ -1,0 +1,169 @@
+Q15. Write a HTML code which will divide a web page in three frames. First frame should consist of the company name as heading. Second frame should consist of the names of departments with hyperlink. Once click on any department, it should display information of that department in the third frame.
+
+1.	Index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Website</title>
+</head>
+<frameset rows="20%,80%">
+    <frame src="header.html" name="top">
+    <frameset cols="30%,70%">
+        <frame src="department.html" name="left">
+        <frame src="home.html" name="right">
+    </frameset>
+</frameset>
+</html>
+
+2.	header.html
+
+<!DOCTYPE html>
+<html>
+<body bgcolor="lightblue">
+    <h1 align="center">ABC Company</h1>
+</body>
+</html>
+
+3.	department.html
+
+<!DOCTYPE html>
+<html>
+<body bgcolor="lightyellow">
+    <h3>Departments</h3>
+    <a href="hr.html" target="right">HR Department</a><br><br>
+    <a href="it.html" target="right">IT Department</a><br><br>
+    <a href="sales.html" target="right">Sales Department</a>
+</body>
+</html>
+
+4.	home.html
+
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Welcome to ABC Company</h2>
+    <p>Select a department to view its information.</p>
+</body>
+</html>
+
+5.	hr.html
+
+<html>
+<body>
+    <h2>HR Department</h2>
+    <p>Manages employees, recruitment and training.</p>
+</body>
+</html>
+
+6.	it.html
+
+<html>
+<body>
+    <h2>IT Department</h2>
+    <p>Manages software, hardware and computer systems.</p>
+</body>
+</html>
+
+7.	sales.html
+
+<html>
+<body>
+    <h2>Sales Department</h2>
+    <p>Manages sales, customers and business growth.</p>
+</body>
+</html>
+
+
+
+
+
+Q16.Inventory MongoDB
+
+1. Model the following inventory information as a document database. 
+The inventory keeps track of various items. The items are tagged in various categories. Items may be kept in various warehouses and each warehouse keeps track of the quantity of the item. 
+2. Assume appropriate attributes and collections as per the query requirements 
+3. Insert at least 5 documents in each collection. 
+
+db.items.insertMany([
+  {
+    item_id: 1,
+    name: "Laptop",
+    tags: ["Electronics", "Computer"],
+    status: "A",
+    height: 10,
+    warehouses: [
+      { warehouse: "W1", qty: 400 },
+      { warehouse: "W2", qty: 100 }
+    ]
+  },
+  {
+    item_id: 2,
+    name: "Mobile",
+    tags: ["Electronics", "Phone", "Smart"],
+    status: "B",
+    height: 9,
+    warehouses: [
+      { warehouse: "W1", qty: 40 },
+      { warehouse: "W3", qty: 350 }
+    ]
+  },
+  {
+    item_id: 3,
+    name: "Table",
+    tags: ["Furniture"],
+    status: "A",
+    height: 7,
+    warehouses: [
+      { warehouse: "W2", qty: 500 }
+    ]
+  },
+  {
+    item_id: 4,
+    name: "Chair",
+    tags: ["Furniture", "Wood"],
+    status: "B",
+    height: 12,
+    warehouses: [
+      { warehouse: "W3", qty: 25 }
+    ]
+  },
+  {
+    item_id: 5,
+    name: "Printer",
+    tags: ["Electronics", "Office", "Printer", "Laser", "Color"],
+    status: "A",
+    height: 15,
+    warehouses: [
+      { warehouse: "W1", qty: 60 }
+    ]
+  }
+])
+
+
+4. Answer the following Queries. 
+
+a.	List all the items qty is greater than 300 
+db.items.find({
+  "warehouses.qty": { $gt: 300 }
+})
+
+
+b.	List all items which have tags less than 5
+db.items.find({
+  $expr: { $lt: [{ $size: "$tags" }, 5] }
+})
+
+
+c.	List all items having status equal to “B” or having quantity less than 50 and height of the product should be greater than 8
+db.items.find({
+  height: { $gt: 8 },
+  $or: [
+    { status: "B" },
+    { "warehouses.qty": { $lt: 50 } }
+  ]
+})
+
+
+d.	Find all warehouse that keeps item “Planner” and having in stock quantity less than 20
+db.items.distinct("warehouses.warehouse")
