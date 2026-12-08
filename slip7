@@ -1,0 +1,108 @@
+Q13. Create a web page that shows use of transition properties, transition delay and duration effect.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Transition Effects</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            width: 150px;
+            height: 100px;
+            margin: 30px auto;
+            background-color: blue;
+            color: white;
+            line-height: 100px;
+            transition-property: width, background-color;
+            transition-duration: 2s;
+            transition-delay: 1s;
+        }
+
+        .box:hover {
+            width: 300px;
+            background-color: red;
+        }
+
+        .box2 {
+            width: 150px;
+            height: 100px;
+            margin: 30px auto;
+            background-color: green;
+            color: white;
+            line-height: 100px;
+            transition: transform 3s;
+        }
+        .box2:hover {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <h2>CSS Transition Effects</h2>
+     <div class="box">Hover Me</div>
+     <div class="box2">Hover Me</div>
+</body>
+</html>
+
+
+
+
+
+
+Q14. Bank MongoDB
+
+
+1. Model the following information as a document database. 
+A customer operates his bank account, does various transactions and get the banking services 
+2. Assume appropriate attributes and collections as per the query requirements.  
+3. Insert at least 5 documents in each collection. 
+
+A.	Customer Collection
+db.customer.insertMany([
+  {cid: 1, fname: "Sagar", lname: "Patil", acctype: "Saving", branch: "Nashik", opendate: "2020-01-01"},
+  {cid: 2, fname: "Rahul", lname: "Shinde", acctype: "Current", branch: "Pune", opendate: "2021-05-10"},
+  {cid: 3, fname: "Sneha", lname: "Jadhav", acctype: "Saving", branch: "Nashik", opendate: "2020-01-01"},
+  {cid: 4, fname: "Amit", lname: "More", acctype: "Loan", branch: "Mumbai", opendate: "2022-03-15"},
+  {cid: 5, fname: "Sunil", lname: "Pawar", acctype: "Loan", branch: "Nashik", opendate: "2020-01-01"}
+])
+
+B.	Transaction Collection
+db.transaction.insertMany([
+  {tid: 1, cid: 1, amount: 5000, type: "Deposit"},
+  {tid: 2, cid: 2, amount: 2000, type: "Withdrawal"},
+  {tid: 3, cid: 3, amount: 3000, type: "Deposit"},
+  {tid: 4, cid: 4, amount: 10000, type: "Loan"},
+  {tid: 5, cid: 5, amount: 7000, type: "Loan"}
+])
+
+
+4. Answer the following Queries. 
+
+
+a.	List names of all customers whose first name starts with a “S” 
+db.customer.find(
+  {fname: /^S/},
+  {_id: 0, fname: 1, lname: 1}
+)
+
+b.	List all customers who has open an account on 1/1/2020 in branch
+db.customer.find({
+  opendate: "2020-01-01",
+  branch: "Nashik"
+})
+
+c.	List the names customers where acctype=”Saving”
+db.customer.find(
+  {acctype: "Saving"},
+  {_id: 0, fname: 1, lname: 1}
+)
+
+d.	Count total no. of loan account holder of …….branch
+db.customer.countDocuments({
+  acctype: "Loan",
+  branch: "Nashik"
+})
