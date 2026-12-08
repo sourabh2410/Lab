@@ -1,0 +1,112 @@
+Q9. Write a HTML code, which generate the following output 
+[ Apply border, border radius tags ] 
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>List of Persons</title>
+    <style>
+        table {
+            width: 90%;
+            border: 2px solid black;
+            border-collapse: collapse;
+            margin: 20px;
+            border-radius: 5px;
+        }
+        th, td {
+            border: 2px solid black;
+            padding: 12px;
+            text-align: left;
+        }
+        .title {
+            text-align: center;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <td colspan="4" class="title">List of Persons</td>
+        </tr>
+        <tr>
+            <th>Srno</th>
+            <th>Person Name</th>
+            <th>Age</th>
+            <th>Country</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+</body>
+</html>
+
+
+
+
+
+Q10. Project MongoDB
+
+1. Model the following database. Many employees working on one project. A company has various ongoing projects. 
+2. Assume appropriate attributes and collections as per the query requirements. 
+3. Insert at least 5 documents in each collection. 
+
+A.	Project Collection
+
+db.project.insertMany([
+  {pid: 1, pname: "AgroGuide", project_type: "Software", duration: 6},
+  {pid: 2, pname: "E-Commerce", project_type: "Web", duration: 4},
+  {pid: 3, pname: "Banking System", project_type: "Software", duration: 8},
+  {pid: 4, pname: "Shopping Website", project_type: "Web", duration: 2},
+  {pid: 5, pname: "Hospital Management", project_type: "Database", duration: 5}
+])
+
+
+B.	Employee Collection
+
+db.employee.insertMany([
+  {eid: 101, ename: "Mr. Patil", project: "AgroGuide"},
+  {eid: 102, ename: "Mr. Sharma", project: "E-Commerce"},
+  {eid: 103, ename: "Mr. Patil", project: "Banking System"},
+  {eid: 104, ename: "Mr. Joshi", project: "Shopping Website"},
+  {eid: 105, ename: "Mr. Deshmukh", project: "Hospital Management"}
+])
+
+4. Answer the following Queries 
+
+
+a.	List all names of projects where Project_type =….. 
+db.project.find(
+  {project_type: "Software"},
+  {_id: 0, pname: 1}
+)
+
+b.	List all the projects with duration greater than 3 months 
+db.project.find(
+  {duration: {$gt: 3}}
+)
+
+c.	Count no. of employees working on ……..project 
+db.employee.countDocuments({project: "AgroGuide"})
+
+d.	List the names of projects on which Mr. Patil is working
+db.employee.find(
+  {ename: "Mr. Patil"},
+  {_id: 0, project: 1}
+)
