@@ -1,0 +1,94 @@
+Q1.Create a container, add row inside it and add 3 columns inside row using BootStrap.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bootstrap Grid</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col bg-primary text-white p-3">
+                Column 1
+            </div>
+            <div class="col bg-success text-white p-3">
+                Column 2
+            </div>
+              <div class="col bg-danger text-white p-3">
+                Column 3
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+Q2. Newspaper MongoDB
+1. Model the following system as a document database. 
+         Consider a database of newspapers, publishers, and cities. 
+          Different publisher publishes various newspapers in different cities 
+2. Assume appropriate attributes and collections as per the query 
+requirements. 
+3. Insert at least 5 documents in each collection. 
+Ans:-
+A. Publisher Collection
+db.publisher.insertMany([
+  {pid: 1, pname: "ABC Publications", state: "Maharashtra"},
+  {pid: 2, pname: "Gujarat Media", state: "Gujarat"},
+  {pid: 3, pname: "Lok Publications", state: "Maharashtra"},
+  {pid: 4, pname: "Gujarat News Group", state: "Gujarat"},
+  {pid: 5, pname: "Times Media", state: "Gujarat"}
+])
+
+B. City Collection
+db.city.insertMany([
+  {cid: 1, cname: "NASHIK", state: "Maharashtra"},
+  {cid: 2, cname: "PUNE", state: "Maharashtra"},
+  {cid: 3, cname: "MUMBAI", state: "Maharashtra"},
+  {cid: 4, cname: "AHMEDABAD", state: "Gujarat"},
+  {cid: 5, cname: "SURAT", state: "Gujarat"}
+])
+
+C. Newspaper Collection
+db.newspaper.insertMany([
+  {nid: 1, nname: "Lokmat", language: "Marathi",
+   publisher: "ABC Publications", city: "NASHIK",
+   state: "Maharashtra", sale: 50000},
+
+{nid: 2, nname: "Sakal", language: "Marathi",
+   publisher: "Lok Publications", city: "PUNE",
+   state: "Maharashtra", sale: 70000},
+{nid: 3, nname: "Times of India", language: "English",
+   publisher: "Times Media", city: "MUMBAI",
+   state: "Maharashtra", sale: 90000},
+{nid: 4, nname: "Gujarat Samachar", language: "Gujarati",
+   publisher: "Gujarat Media", city: "AHMEDABAD",
+   state: "Gujarat", sale: 60000},
+{nid: 5, nname: "Sandesh", language: "Gujarati",
+   publisher: "Gujarat News Group", city: "SURAT",
+   state: "Gujarat", sale: 40000}
+])
+
+4. Answer the following Queries.
+a)	List all newspapers available “NASHIK” city 
+db.newspaper.find({city: "NASHIK"})
+
+b)	List all the newspaper of “Marathi” language 
+db.newspaper.find({language: "Marathi"})
+
+c)	Count no. of publishers of “Gujarat” state 
+db.publisher.countDocuments({state: "Gujarat"})
+
+d)	Write a cursor to show newspapers with highest sales in Maharashtra state.
+var c = db.newspaper.find(
+  {state: "Maharashtra"}
+).sort({sale: -1});
+
+while (c.hasNext()) {
+  printjson(c.next());
+}
