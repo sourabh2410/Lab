@@ -1,0 +1,187 @@
+Q23. Design an HTML form to take the information of a customer for booking a travel plan consisting of fields such as name, address, contact no., gender, preferred season(Checkboxes), location type(to be selected from a list) etc. You should provide button to submit as well as reset the form contents 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Plan Booking</title>
+</head>
+<body>
+
+    <h2>Travel Plan Booking Form</h2>
+
+    <form>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Address:</label>
+        <textarea name="address" rows="3" cols="25"></textarea>
+        <br><br>
+
+        <label>Contact No.:</label>
+        <input type="tel" name="contact" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email">
+        <br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+
+        <label>Preferred Season:</label>
+        <input type="checkbox" name="season" value="Summer"> Summer
+        <input type="checkbox" name="season" value="Winter"> Winter
+        <input type="checkbox" name="season" value="Monsoon"> Monsoon
+        <br><br>
+
+        <label>Location Type:</label>
+        <select name="location">
+            <option value="">Select Location</option>
+            <option value="Beach">Beach</option>
+            <option value="Hill Station">Hill Station</option>
+            <option value="Historical Place">Historical Place</option>
+            <option value="Forest">Forest</option>
+            <option value="Religious Place">Religious Place</option>
+        </select>
+        <br><br>
+
+        <label>Travel Date:</label>
+        <input type="date" name="travel_date">
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+</html>
+
+
+
+
+
+
+ 
+
+
+Q24.Movie MongoDB
+
+
+1. Model the following online movie information as a document database. Consider online movie information where each actor has acted in one or more movies. Each producer has produced many movies but each movie can be produced by more than one producer. Each movie has one or more actors acting in it, in different roles. 
+2. Assume appropriate attributes and collections as per the query requirements[3] 
+3. Insert at least 05 documents in each collection. 
+
+A.	Movies Collection
+
+db.movies.insertMany([
+  {
+    mid: 1,
+    name: "Housefull",
+    budget: 100000000,
+    year: 2010,
+    actors: [
+      { name: "Akshay", role: "Aarush" },
+      { name: "Riteish", role: "Bob" }
+    ],
+    producers: ["Sajid", "Shree"]
+  },
+  {
+    mid: 2,
+    name: "Hera Pheri",
+    budget: 50000000,
+    year: 2000,
+    actors: [
+      { name: "Akshay", role: "Raju" },
+      { name: "Suniel", role: "Shyam" }
+    ],
+    producers: ["Firoz"]
+  },
+  {
+    mid: 3,
+    name: "Welcome",
+    budget: 80000000,
+    year: 2007,
+    actors: [
+      { name: "Akshay", role: "Rajiv" },
+      { name: "Anil", role: "Majnu" }
+    ],
+    producers: ["Firoz", "Rohit"]
+  },
+  {
+    mid: 4,
+    name: "Dhoom",
+    budget: 70000000,
+    year: 2004,
+    actors: [
+      { name: "Abhishek", role: "Jai" },
+      { name: "John", role: "Kabir" }
+    ],
+    producers: ["Aditya"]
+  },
+  {
+    mid: 5,
+    name: "Good Newwz",
+    budget: 120000000,
+    year: 2019,
+    actors: [
+      { name: "Akshay", role: "Varun" },
+      { name: "Kareena", role: "Deepti" }
+    ],
+    producers: ["Karan", "Apoorva"]
+  }
+])
+
+B.	Actors Collection
+
+db.actors.insertMany([
+  { aid: 1, name: "Akshay", movies: ["Housefull", "Hera Pheri", "Welcome", "Good Newwz"] },
+  { aid: 2, name: "Riteish", movies: ["Housefull"] },
+  { aid: 3, name: "Suniel", movies: ["Hera Pheri"] },
+  { aid: 4, name: "Anil", movies: ["Welcome"] },
+  { aid: 5, name: "John", movies: ["Dhoom"] }
+])
+
+C.	Producers Collection
+
+db.producers.insertMany([
+  { pid: 1, name: "Sajid", movies: ["Housefull"], year: 2010 },
+  { pid: 2, name: "Shree", movies: ["Housefull"], year: 2010 },
+  { pid: 3, name: "Firoz", movies: ["Hera Pheri", "Welcome"], year: 2007 },
+  { pid: 4, name: "Aditya", movies: ["Dhoom"], year: 2004 },
+  { pid: 5, name: "Karan", movies: ["Good Newwz"], year: 2019 }
+])
+
+4. Answer the following Queries.
+
+a.	List the names of movies with the highest budget.
+db.movies.find(
+  { budget: { $gte: db.movies.find().sort({ budget: -1 }).limit(1).toArray()[0].budget } },
+  { _id: 0, name: 1, budget: 1 }
+)
+
+
+b.	Display the details of producers who have produced more than one movie in a year.
+db.producers.find({
+  $expr: { $gt: [{ $size: "$movies" }, 1] }
+})
+
+c.	List names of actors who have acted in at least one movie in which Akshay has acted
+db.movies.aggregate([
+  { $match: { "actors.name": "Akshay" } },
+  { $unwind: "$actors" },
+  { $group: { _id: "$actors.name" } },
+  { $project: { _id: 0, name: "$_id" } }
+])
+
+
+d.	List the names of movies produced by more than one producer.
+db.movies.find(
+  { $expr: { $gt: [{ $size: "$producers" }, 1] } },
+  { _id: 0, name: 1 }
+)
